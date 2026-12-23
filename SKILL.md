@@ -2,6 +2,7 @@
 name: skill-etf-flow-radar
 description: 每日盘后 ETF 资金流雷达 —— 用户问「今天/最近 ETF 有什么异动」「ETF 资金流看下」「哪些 ETF 在被大量申购/赎回」「ETF 净申赎异动」类问题时触发。扫描主流权益 ETF，输出三类信号（净申赎异动 / 折溢价背离 / 连续多日大额同向），以「样式② 结构化播报」呈现给用户。
 tags: [quant, etf, flow, radar]
+license: GPL-3.0-only
 ---
 
 # ETF 净申赎资金流雷达
@@ -266,3 +267,7 @@ pytest tests/ -v
 - 不做批量日期回补；如需回补，外层 shell 循环即可。
 - 不含图表输出；v2 再加。
 - `get_fund_etf_cr_net` 的响应示例文本与表格字段对不上（示例贴的是股票股东减持数据）；设计一律以表格为准，首次实测校准。
+
+## 运行与维护
+
+QuantSkills 发布维护者为 abgyjaguo。请保留完整仓库，按照 [运行说明](agents/portable-loader.md) 使用同一套脚本。数据来源、参数和适用假设见 [项目说明](README.md)。数据缺失、样本选择和交易成本会限制结论的适用范围。仅供研究与教育，使用前请核对数据授权与风险，不构成投资建议。
